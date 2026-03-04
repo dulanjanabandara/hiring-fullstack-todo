@@ -1,0 +1,37 @@
+### Get all todos
+GET http://localhost:8000/api/todos
+Content-Type: application/json
+
+### Create a new todo
+POST http://localhost:8000/api/todos
+Content-Type: application/json
+
+{
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread"
+}
+
+### Create a todo without description (optional field)
+POST http://localhost:8000/api/todos
+Content-Type: application/json
+
+{
+  "title": "Read a book"
+}
+
+### Update a todo
+PUT http://localhost:8000/api/todos/<id>
+Content-Type: application/json
+
+{
+  "title": "Buy groceries and snacks",
+  "description": "Milk, eggs, bread, chips"
+}
+
+### Toggle done status
+PATCH http://localhost:8000/api/todos/<id>/done
+Content-Type: application/json
+
+### Delete a todo
+DELETE http://localhost:8000/api/todos/<id>
+Content-Type: application/json
