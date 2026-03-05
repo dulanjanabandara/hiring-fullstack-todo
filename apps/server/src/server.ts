@@ -10,7 +10,12 @@ process.on('uncaughtException', (err) => {
 
 dotenv.config({ path: `${process.cwd()}/.env` });
 
-const DB = process.env.DATABASE_LOCAL as string;
+const DB = (process.env.DATABASE_LOCAL ||
+  process.env.DATABASE?.replace(
+    '<password>',
+    process.env.DATABASE_PASSWORD || ''
+  )) as string;
+
 mongoose
   .connect(DB)
   .then(() => {
