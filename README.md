@@ -1,105 +1,75 @@
-# New Nx Repository
+# Fullstack Todo App
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A fullstack TODO application built with **React**, **Express**, **TypeScript**, and **MongoDB**, managed as an **Nx monorepo**.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Quick Start
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-## Try the full Nx platform
-🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/setup/connect-workspace/guide). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
-## Generate a library
+### Prerequisites
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+- Node.js >= 18
+- MongoDB running locally (or a MongoDB Atlas connection string)
+
+### Setup
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Create .env from example
+cp .env.example .env
+
+# 3. Update .env with your MongoDB connection string
+
+# 4. Start both client and server
+npm run dev
 ```
 
-## Run tasks
+- **Frontend**: http://localhost:4200
+- **Backend**: http://localhost:8000
 
-To build the library use:
-
-```sh
-npx nx build pkg1
-```
-
-To run any task with Nx use:
-
-```sh
-npx nx <target> <project-name>
-```
-
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
+## Project Structure
 
 ```
-npx nx release
+hiring-fullstack-todo/
+├── apps/
+│   ├── client/          # React frontend (MUI, TanStack Query)
+│   └── server/          # Express backend (Mongoose, Zod)
+├── .env.example         # Environment variable template
+├── package.json         # Workspace scripts & dependencies
+└── nx.json              # Nx monorepo configuration
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+See individual README files for detailed documentation:
 
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- [Frontend README](apps/client/README.md)
+- [Backend README](apps/server/README.md)
 
-## Keep TypeScript project references up to date
+## Available Scripts
 
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
+| Script                 | Description                              |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Start both client and server in parallel |
+| `npm run start:client` | Start only the frontend (port 4200)      |
+| `npm run start:server` | Start only the backend (port 8000)       |
+| `npm run build`        | Build both apps                          |
+| `npm run test`         | Run tests for both apps                  |
+| `npm run lint`         | Lint both apps                           |
 
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+## Environment Variables
 
-```sh
-npx nx sync
-```
+Copy `.env.example` to `.env` in the workspace root and configure:
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+| Variable         | Description                     | Default                           |
+| ---------------- | ------------------------------- | --------------------------------- |
+| `NODE_ENV`       | Environment mode                | `development`                     |
+| `PORT`           | Backend server port             | `8000`                            |
+| `DATABASE_LOCAL` | MongoDB local connection string | `mongodb://localhost:27017/todos` |
 
-```sh
-npx nx sync:check
-```
+## Tech Stack
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
-
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+| Layer    | Technology                                                         |
+| -------- | ------------------------------------------------------------------ |
+| Frontend | React 19, TypeScript, Material UI, TanStack Query, React Hook Form |
+| Backend  | Express, TypeScript, Mongoose, Zod                                 |
+| Database | MongoDB                                                            |
+| Tooling  | Nx monorepo, Webpack, ESLint                                       |
